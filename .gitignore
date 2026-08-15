@@ -1,0 +1,13 @@
+*.log
+*.pyc
+__pycache__/
+/release/
+.DS_Store
+Thumbs.db
+.firebase/
+.firebase-debug.log
+service-account*.json
+*.pem
+*.p12
+*.pfx
+*.key

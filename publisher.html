@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KoVideo Publisher</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#0b0b11;color:#f5f3f8;font-family:Arial,Helvetica,sans-serif}body{padding:32px}.wrap{max-width:1180px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.brand{display:flex;align-items:center;gap:14px}.logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#ff6b4a,#8a4dff);display:grid;place-items:center}.logo svg{width:31px;height:31px;fill:#fff}.brand h1{margin:0;font-size:24px}.brand p{margin:4px 0 0;color:#777481;font-size:12px}.status{display:flex;align-items:center;gap:8px;border:1px solid #2c2a35;border-radius:20px;padding:10px 14px;color:#918e9b;font-size:12px}.status i{width:8px;height:8px;border-radius:50%;background:#d79b42}.status.online i{background:#4fd299}.status.error i{background:#ff654a}.grid{display:grid;grid-template-columns:1fr 1.35fr;gap:20px}.card{border:1px solid #292731;border-radius:22px;background:#121219;padding:24px;box-shadow:0 22px 55px rgba(0,0,0,.16)}.card.full{grid-column:1/-1}.card h2{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:19px}.card h2 svg{width:22px;height:22px;fill:none;stroke:#a981ff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.hint{margin:0 0 22px;color:#777481;font-size:12px;line-height:1.55}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field.full{grid-column:1/-1}label{display:block;margin:0 0 7px;color:#aaa6b2;font-size:11px;font-weight:700}input,textarea,select{width:100%;border:1px solid #34313d;border-radius:11px;outline:0;background:#0d0d13;color:#fff;padding:12px 13px;font:inherit;font-size:13px}input:focus,textarea:focus,select:focus{border-color:#9a71ff;box-shadow:0 0 0 3px rgba(154,113,255,.12)}textarea{min-height:92px;resize:vertical}.check{display:flex;align-items:center;gap:9px;margin-top:8px;color:#aaa6b2;font-size:12px}.check input{width:16px;height:16px}.actions{display:flex;gap:10px;margin-top:19px;flex-wrap:wrap}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border:1px solid transparent;border-radius:11px;padding:0 16px;color:#fff;background:#ff654a;font-weight:800;font-size:12px;cursor:pointer}button.secondary{background:#1b1a23;border-color:#393640;color:#d0ccd5}button.danger{background:transparent;border-color:#5b3032;color:#ff8e7b}button:disabled{opacity:.45;cursor:not-allowed}button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}button svg.fill{fill:currentColor;stroke:none}.drop{position:relative;border:1px dashed #484451;border-radius:15px;padding:22px;text-align:center;background:#0e0e14}.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}.drop svg{width:35px;height:35px;fill:none;stroke:#8b6bc8;stroke-width:1.5}.drop b{display:block;margin:8px 0 4px;font-size:13px}.drop span{color:#6f6c78;font-size:10px}.file-name{margin-top:9px;color:#bdb8c5;font-size:11px;word-break:break-all}.progress{height:8px;margin-top:15px;overflow:hidden;border-radius:5px;background:#26242d}.progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#ff684b,#8e55ff);transition:width .2s}.log{min-height:38px;margin-top:12px;padding:11px;border-radius:10px;background:#0d0d13;color:#8d8997;font:11px/1.5 monospace}.cover-preview{height:150px;margin-top:14px;border-radius:14px;overflow:hidden;background:#191723}.cover-preview img{width:100%;height:100%;object-fit:cover}.list{display:grid;gap:9px}.item{display:grid;grid-template-columns:72px 1fr auto;gap:13px;align-items:center;padding:10px;border:1px solid #282631;border-radius:13px;background:#0e0e14}.item img{width:72px;height:43px;border-radius:7px;object-fit:cover;background:#24212e}.item b{display:block;font-size:12px}.item span{display:block;margin-top:4px;color:#716e7a;font-size:10px}.empty{padding:26px;border:1px dashed #302e38;border-radius:14px;text-align:center;color:#777481;font-size:12px}.note{margin-top:20px;padding:15px;border-left:3px solid #8259d6;border-radius:8px;background:#16131e;color:#938e9d;font-size:11px;line-height:1.6}.hidden{display:none!important}@media(max-width:850px){body{padding:18px}.grid{grid-template-columns:1fr}.card.full{grid-column:auto}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.top{align-items:flex-start;gap:15px}.status{max-width:190px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo"><svg viewBox="0 0 48 48"><path d="M8 8h8v14L28 8h10L24 24l15 16H28L16 26v14H8zM27 17l13 7-13 7z"/></svg></div><div><h1>KoVideo Publisher</h1><p>Отдельная публикация и сильное сжатие видео</p></div></div>
+    <div id="status" class="status"><i></i><span>Нужно подключение</span></div>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <h2><svg viewBox="0 0 24 24"><path d="M8 11V7a4 4 0 0 1 8 0v4M5 11h14v10H5z"/></svg>Подключение Firebase</h2>
+      <p class="hint">Временный публичный режим: вход и регистрация отключены. Панель работает напрямую с Realtime Database и Storage.</p>
+      <div class="fields">
+        <div class="field full"><label>Realtime Database URL</label><input id="databaseUrl" value="https://kovideo-default-rtdb.europe-west1.firebasedatabase.app"></div>
+        <div class="field full"><label>Storage bucket</label><input id="storageBucket" value="kovideo.firebasestorage.app"></div>
+      </div>
+      <div class="actions">
+        <button id="loginBtn"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M6 9a7 7 0 0 1 12-2l2 5M18 15a7 7 0 0 1-12 2l-2-5"/></svg>Проверить Firebase</button>
+        <button id="configBtn" class="secondary"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>Скачать config.js</button>
+      </div>
+      <div class="note">Публичный режим небезопасен: любой человек, знающий адрес проекта, сможет читать и изменять данные. Перед настоящим запуском авторизацию нужно вернуть.</div>
+    </section>
+
+    <section class="card">
+      <h2><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3-8 8-8s8 3 8 8"/></svg>Автор</h2>
+      <p class="hint">Сначала создайте автора. Потом его ID можно выбирать для публикаций.</p>
+      <div class="fields">
+        <div class="field"><label>ID автора</label><input id="authorId" placeholder="kovideo_channel"></div>
+        <div class="field"><label>Название</label><input id="authorName" placeholder="KoVideo Channel"></div>
+        <div class="field"><label>Буква аватара</label><input id="authorAvatar" maxlength="2" placeholder="K"></div>
+        <div class="field"><label>Подписчики</label><input id="authorSubscribers" type="number" min="0" value="0"></div>
+      </div>
+      <label class="check"><input id="authorVerified" type="checkbox">Проверенный автор</label>
+      <div class="actions"><button id="authorBtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Сохранить автора</button></div>
+      <div id="authorLog" class="log">Публичный режим готов к публикации.</div>
+    </section>
+
+    <section class="card full">
+      <h2><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9v6l5-3z"/></svg>Новая публикация</h2>
+      <p class="hint">Видео сжимается прямо в браузере до MP4 H.264/AAC 720p, затем загружается в Firebase Storage. SVG-обложка создаётся автоматически.</p>
+      <div class="fields">
+        <div class="field"><label>ID видео</label><input id="videoId" placeholder="my_first_video"></div>
+        <div class="field"><label>Автор ID</label><input id="videoAuthor" placeholder="kovideo_channel"></div>
+        <div class="field full"><label>Название</label><input id="videoTitle" placeholder="Название публикации"></div>
+        <div class="field"><label>Категория</label><input id="videoCategory" placeholder="Технологии"></div>
+        <div class="field"><label>Цвет обложки</label><select id="videoTone"><option value="1">Коралловый и фиолетовый</option><option value="2">Бирюзовый</option><option value="3">Малиновый</option><option value="4">Янтарный</option><option value="5">Синий</option><option value="6">Фиолетовый</option></select></div>
+        <div class="field full"><label>Описание</label><textarea id="videoDescription" placeholder="Кратко расскажите о видео"></textarea></div>
+        <div class="field full">
+          <label>Исходный видеофайл</label>
+          <div class="drop"><input id="videoFile" type="file" accept="video/*"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 15v5h16v-5"/></svg><b>Выберите или перетащите видео</b><span>MP4, MOV, MKV, WebM и другие форматы FFmpeg</span><div id="fileName" class="file-name"></div></div>
+        </div>
+      </div>
+      <label class="check"><input id="compressVideo" type="checkbox" checked>Сильное сжатие: 720p, 25 fps, CRF 31, AAC 80 Кбит/с</label>
+      <label class="check"><input id="featured" type="checkbox">Показывать в большом блоке на главной</label>
+      <div id="coverPreview" class="cover-preview"></div>
+      <div class="progress"><i id="progressBar"></i></div>
+      <div id="publishLog" class="log">Выберите файл и заполните данные.</div>
+      <div class="actions"><button id="publishBtn"><svg class="fill" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Сжать и опубликовать</button></div>
+    </section>
+
+    <section class="card full">
+      <h2><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Опубликованные видео</h2>
+      <p class="hint">Удаление здесь убирает карточку из базы. Файл Storage удаляется отдельно в Firebase Console.</p>
+      <div class="actions" style="margin:0 0 15px"><button id="refreshBtn" class="secondary"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M6 9a7 7 0 0 1 12-2l2 5M18 15a7 7 0 0 1-12 2l-2-5"/></svg>Обновить</button></div>
+      <div id="videoList" class="list"><div class="empty">Нажмите «Обновить», чтобы увидеть публикации.</div></div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var auth=true, ffmpeg=null, selectedFile=null;
+var $=function(id){return document.getElementById(id)};
+var saved={};try{saved=JSON.parse(localStorage.getItem('kovideo_publisher_config')||'{}')}catch(e){}
+['databaseUrl','storageBucket'].forEach(function(id){if(saved[id])$(id).value=saved[id]});
+
+function xml(v){return String(v||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;')}
+function html(v){return String(v||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function slug(v){return String(v||'').toLowerCase().replace(/[^a-z0-9_-]+/g,'_').replace(/^_+|_+$/g,'').slice(0,80)}
+function cfg(){return{databaseUrl:$('databaseUrl').value.trim().replace(/\/$/,''),storageBucket:$('storageBucket').value.trim()}}
+function remember(){var c=cfg();localStorage.setItem('kovideo_publisher_config',JSON.stringify(c))}
+function status(text,type){$('status').className='status '+(type||'');$('status').querySelector('span').textContent=text}
+function log(id,text){$(id).textContent=text}
+function progress(n){$('progressBar').style.width=Math.max(0,Math.min(100,n))+'%'}
+function xhr(method,url,body,headers,onProgress){return new Promise(function(resolve,reject){var x=new XMLHttpRequest();x.open(method,url,true);Object.keys(headers||{}).forEach(function(k){x.setRequestHeader(k,headers[k])});if(onProgress)x.upload.onprogress=function(e){if(e.lengthComputable)onProgress(e.loaded/e.total)};x.onload=function(){var r=null;try{r=x.responseText?JSON.parse(x.responseText):null}catch(e){}if(x.status>=200&&x.status<300)resolve(r);else reject(new Error((r&&r.error&&r.error.message)||('HTTP '+x.status)))};x.onerror=function(){reject(new Error('Ошибка сети'))};x.send(body===undefined?null:body)})}
+function db(method,path,value){var c=cfg();return xhr(method,c.databaseUrl+'/'+path+'.json',value===undefined?undefined:JSON.stringify(value),{'Content-Type':'application/json;charset=UTF-8'})}
+
+$('loginBtn').onclick=async function(){var c=cfg();if(!c.databaseUrl||!c.storageBucket){status('Заполните адреса Firebase','error');return}remember();status('Проверка подключения...','');this.disabled=true;try{await db('GET','videos');status('Firebase подключён','online');log('authorLog','Публичный режим готов к публикации.');loadVideos()}catch(e){status('Ошибка подключения','error');log('authorLog',e.message)}finally{this.disabled=false}};
+
+$('configBtn').onclick=function(){var c=cfg();if(!c.databaseUrl||!c.storageBucket){status('Сначала заполните адреса Firebase','error');return}remember();var text='window.KOVIDEO_CONFIG = {\n  appName: "KoVideo",\n  version: "1.1.0",\n  demoMode: false,\n  authMode: "none",\n  firebaseApiKey: "",\n  databaseUrl: '+JSON.stringify(c.databaseUrl)+',\n  storageBucket: '+JSON.stringify(c.storageBucket)+',\n  updateManifestUrl: "https://raw.githubusercontent.com/roblox4gtet531kotnk-wq/kovideo-tv/main/version.json"\n};\n';var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/javascript'}));a.download='config.js';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)};
+
+$('authorBtn').onclick=async function(){if(!auth)return;var id=slug($('authorId').value),name=$('authorName').value.trim();if(!id||!name){log('authorLog','Нужны ID и название автора.');return}var value={id:id,name:name,avatar:$('authorAvatar').value.trim().slice(0,2)||(name.charAt(0).toUpperCase()),subscribers:parseInt($('authorSubscribers').value||'0',10),verified:$('authorVerified').checked};this.disabled=true;try{await db('PUT','authors/'+encodeURIComponent(id),value);$('videoAuthor').value=id;log('authorLog','Автор сохранён в Realtime Database.');status('Автор опубликован','online')}catch(e){log('authorLog',e.message);status('Ошибка публикации','error')}finally{this.disabled=false}};
+
+function palette(tone){var p={1:['#ff6b4a','#7547e8'],2:['#0b5c66','#32d0ae'],3:['#722146','#e95878'],4:['#8c421d','#e5a642'],5:['#173f7b','#6978dc'],6:['#3e216e','#bd5d96']};return p[tone]||p[1]}
+function makeCover(){var title=$('videoTitle').value.trim()||'Новое видео',category=$('videoCategory').value.trim()||'KOVIDEO',colors=palette($('videoTone').value);var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="'+colors[0]+'"/><stop offset="1" stop-color="'+colors[1]+'"/></linearGradient></defs><rect width="1280" height="720" fill="url(#g)"/><circle cx="1060" cy="150" r="260" fill="#fff" opacity=".09"/><circle cx="985" cy="565" r="180" fill="#090910" opacity=".18"/><path d="M875 250v220l180-110z" fill="#fff" opacity=".92"/><text x="80" y="105" fill="#fff" opacity=".72" font-family="Arial,sans-serif" font-size="30" font-weight="700" letter-spacing="5">'+xml(category.toUpperCase())+'</text><foreignObject x="75" y="175" width="700" height="390"><div xmlns="http://www.w3.org/1999/xhtml" style="font:700 72px/1.08 Arial,sans-serif;color:white;word-wrap:break-word">'+xml(title)+'</div></foreignObject></svg>';var blob=new Blob([svg],{type:'image/svg+xml'});var url=URL.createObjectURL(blob);$('coverPreview').innerHTML='<img alt="Обложка">';$('coverPreview').querySelector('img').src=url;return blob}
+['videoTitle','videoCategory','videoTone'].forEach(function(id){$(id).addEventListener('input',makeCover)});makeCover();
+
+$('videoFile').onchange=function(){selectedFile=this.files&&this.files[0];$('fileName').textContent=selectedFile?(selectedFile.name+' · '+Math.round(selectedFile.size/1048576)+' МБ'):'';if(selectedFile&&!$('videoId').value)$('videoId').value=slug(selectedFile.name.replace(/\.[^.]+$/,''))};
+
+function durationOf(file){return new Promise(function(resolve,reject){var v=document.createElement('video'),url=URL.createObjectURL(file);v.preload='metadata';v.onloadedmetadata=function(){resolve(v.duration||0);URL.revokeObjectURL(url)};v.onerror=function(){reject(new Error('Не удалось прочитать длительность'));URL.revokeObjectURL(url)};v.src=url})}
+function loadScript(src){return new Promise(function(resolve,reject){var s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=function(){reject(new Error('Не удалось загрузить модуль сжатия FFmpeg'))};document.head.appendChild(s)})}
+async function compress(file){if(!window.FFmpeg)await loadScript('https://unpkg.com/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js');if(!ffmpeg){ffmpeg=window.FFmpeg.createFFmpeg({log:false,corePath:'https://unpkg.com/@ffmpeg/core@0.11.0/dist/ffmpeg-core.js'});ffmpeg.setProgress(function(p){progress(Math.round((p.ratio||0)*58));log('publishLog','Сжатие видео: '+Math.round((p.ratio||0)*100)+'%')});log('publishLog','Загрузка модуля FFmpeg. Первый запуск может занять время.');await ffmpeg.load()}var ext=(file.name.split('.').pop()||'bin').toLowerCase(),input='input.'+ext,output='kovideo-output.mp4';ffmpeg.FS('writeFile',input,await window.FFmpeg.fetchFile(file));await ffmpeg.run('-i',input,'-vf','scale=w=1280:h=720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2','-r','25','-c:v','libx264','-profile:v','main','-level','3.1','-preset','veryfast','-crf','31','-maxrate','1800k','-bufsize','3600k','-pix_fmt','yuv420p','-c:a','aac','-b:a','80k','-ac','2','-ar','44100','-movflags','+faststart',output);var bytes=ffmpeg.FS('readFile',output);ffmpeg.FS('unlink',input);ffmpeg.FS('unlink',output);return new Blob([bytes.buffer],{type:'video/mp4'})}
+async function upload(name,blob,start,end){var c=cfg(),url='https://firebasestorage.googleapis.com/v0/b/'+encodeURIComponent(c.storageBucket)+'/o?uploadType=media&name='+encodeURIComponent(name);var meta=await xhr('POST',url,blob,{'Content-Type':blob.type||'application/octet-stream'},function(r){progress(start+(end-start)*r)});var token=String(meta.downloadTokens||'').split(',')[0];if(!token)throw new Error('Storage не вернул download token');return'https://firebasestorage.googleapis.com/v0/b/'+encodeURIComponent(c.storageBucket)+'/o/'+encodeURIComponent(name)+'?alt=media&token='+encodeURIComponent(token)}
+
+$('publishBtn').onclick=async function(){if(!auth||!selectedFile)return;var id=slug($('videoId').value),title=$('videoTitle').value.trim(),authorId=slug($('videoAuthor').value),category=$('videoCategory').value.trim();if(!id||!title||!authorId||!category){log('publishLog','Заполните ID, название, автора и категорию.');return}this.disabled=true;progress(1);try{var duration=await durationOf(selectedFile);var videoBlob=selectedFile;if($('compressVideo').checked){log('publishLog','Подготовка сильного сжатия...');videoBlob=await compress(selectedFile);log('publishLog','Сжато: '+Math.round(selectedFile.size/1048576)+' МБ, после сжатия '+Math.round(videoBlob.size/1048576)+' МБ')}progress(60);var videoUrl=await upload('videos/'+id+'.mp4',videoBlob,60,91);log('publishLog','Видео загружено. Создание SVG-обложки...');var coverUrl=await upload('thumbnails/'+id+'.svg',makeCover(),91,97);var record={id:id,title:title,authorId:authorId,category:category,description:$('videoDescription').value.trim(),duration:Math.round(duration),durationText:Math.floor(duration/60)+':'+String(Math.floor(duration%60)).padStart(2,'0'),views:0,publishedAt:Date.now(),tone:parseInt($('videoTone').value,10),thumbnailUrl:coverUrl,featured:$('featured').checked,videoUrl:videoUrl};await db('PUT','videos/'+encodeURIComponent(id),record);progress(100);log('publishLog','Публикация готова. Видео появилось в KoVideo.');status('Видео опубликовано','online');loadVideos()}catch(e){log('publishLog','Ошибка: '+e.message);status('Ошибка публикации','error')}finally{this.disabled=false}};
+
+async function loadVideos(){if(!auth)return;$('videoList').innerHTML='<div class="empty">Загрузка...</div>';try{var list=await db('GET','videos'),arr=[];Object.keys(list||{}).forEach(function(k){arr.push(list[k])});arr.sort(function(a,b){return(b.publishedAt||0)-(a.publishedAt||0)});if(!arr.length){$('videoList').innerHTML='<div class="empty">Публикаций пока нет.</div>';return}$('videoList').innerHTML=arr.map(function(v){return'<div class="item"><img src="'+html(v.thumbnailUrl||'')+'" alt=""><div><b>'+html(v.title)+'</b><span>'+html(v.category)+' · '+html(v.id)+'</span></div><button class="danger" data-delete="'+html(v.id)+'">Удалить</button></div>'}).join('');Array.prototype.forEach.call(document.querySelectorAll('[data-delete]'),function(b){b.onclick=function(){deleteVideo(this.getAttribute('data-delete'))}})}catch(e){$('videoList').innerHTML='<div class="empty">'+html(e.message)+'</div>'}}
+async function deleteVideo(id){if(!confirm('Удалить карточку «'+id+'» из базы?'))return;try{await db('DELETE','videos/'+encodeURIComponent(id));loadVideos();status('Карточка удалена','online')}catch(e){status('Ошибка удаления','error')}}
+$('refreshBtn').onclick=loadVideos;
+})();
+</script>
+</body>
+</html>

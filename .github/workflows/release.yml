@@ -1,0 +1,35 @@
+name: Build Samsung Packages
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check legacy JavaScript
+        run: python3 scripts/check_es5.py
+      - name: Build packages
+        run: python3 scripts/build_packages.py
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${GITHUB_REF_NAME:-manual}"
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            gh release upload "$VERSION" release/KoVideo-tizen-UNSIGNED.wgt release/KoVideo-orsay.zip release/publisher.html --clobber
+          else
+            gh release create "$VERSION" release/KoVideo-tizen-UNSIGNED.wgt release/KoVideo-orsay.zip release/publisher.html --title "KoVideo $VERSION" --generate-notes
+          fi

@@ -1,0 +1,70 @@
+{
+  "authors": {
+    "northframe": {
+      "id": "northframe",
+      "name": "Северный кадр",
+      "avatar": "С",
+      "subscribers": 42800,
+      "verified": true
+    },
+    "technose": {
+      "id": "technose",
+      "name": "ТехноСреда",
+      "avatar": "Т",
+      "subscribers": 109300,
+      "verified": true
+    },
+    "simplefood": {
+      "id": "simplefood",
+      "name": "Просто кухня",
+      "avatar": "П",
+      "subscribers": 76100,
+      "verified": true
+    }
+  },
+  "videos": {
+    "aurora": {
+      "id": "aurora",
+      "title": "Северное сияние: ночь за Полярным кругом",
+      "authorId": "northframe",
+      "category": "Путешествия",
+      "description": "Небольшая экспедиция туда, где небо становится главным героем.",
+      "duration": 488,
+      "durationText": "08:08",
+      "views": 184000,
+      "publishedAt": 1786400000000,
+      "tone": 6,
+      "featured": true,
+      "videoUrl": "PASTE_FIREBASE_STORAGE_DOWNLOAD_URL",
+      "thumbnailUrl": "PASTE_FIREBASE_STORAGE_SVG_URL"
+    },
+    "smart_home": {
+      "id": "smart_home",
+      "title": "Умный дом без лишних устройств",
+      "authorId": "technose",
+      "category": "Технологии",
+      "description": "Собираем понятную систему умного дома и выбираем действительно полезные устройства.",
+      "duration": 754,
+      "durationText": "12:34",
+      "views": 96000,
+      "publishedAt": 1785800000000,
+      "tone": 2,
+      "videoUrl": "PASTE_FIREBASE_STORAGE_DOWNLOAD_URL",
+      "thumbnailUrl": "PASTE_FIREBASE_STORAGE_SVG_URL"
+    },
+    "pasta": {
+      "id": "pasta",
+      "title": "Идеальная паста за двадцать минут",
+      "authorId": "simplefood",
+      "category": "Еда",
+      "description": "Три правила, благодаря которым домашняя паста получится не хуже ресторанной.",
+      "duration": 421,
+      "durationText": "07:01",
+      "views": 271000,
+      "publishedAt": 1785200000000,
+      "tone": 4,
+      "videoUrl": "PASTE_FIREBASE_STORAGE_DOWNLOAD_URL",
+      "thumbnailUrl": "PASTE_FIREBASE_STORAGE_SVG_URL"
+    }
+  }
+}

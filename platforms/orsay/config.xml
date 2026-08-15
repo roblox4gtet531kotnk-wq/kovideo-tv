@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget>
+  <cpname>KoVideo</cpname>
+  <cpauth>KoVideo</cpauth>
+  <ThumbIcon>icon.png</ThumbIcon>
+  <BigListIcon>icon.png</BigListIcon>
+  <ListIcon>icon.png</ListIcon>
+  <ver>1.100</ver>
+  <mgrver>1.0</mgrver>
+  <fullwidget>y</fullwidget>
+  <srcctl>y</srcctl>
+  <ticker>n</ticker>
+  <childlock>n</childlock>
+  <audiomute>n</audiomute>
+  <videomute>n</videomute>
+  <dcont>y</dcont>
+  <network>y</network>
+  <widgetname>KoVideo</widgetname>
+  <description>Видео, авторы и подписки на большом экране</description>
+  <width>1280</width>
+  <height>720</height>
+  <author>KoVideo</author>
+  <email>support@kovideo.app</email>
+</widget>

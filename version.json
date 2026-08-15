@@ -1,0 +1,10 @@
+{
+  "version": "1.1.0",
+  "publishedAt": "2026-08-15T17:30:00+05:00",
+  "webAppUrl": "https://roblox4gtet531kotnk-wq.github.io/kovideo-tv/",
+  "repositoryUrl": "https://github.com/roblox4gtet531kotnk-wq/kovideo-tv",
+  "releaseUrl": "https://github.com/roblox4gtet531kotnk-wq/kovideo-tv/releases/latest",
+  "tizenPackageUrl": "https://github.com/roblox4gtet531kotnk-wq/kovideo-tv/releases/latest/download/KoVideo-tizen-UNSIGNED.wgt",
+  "orsayPackageUrl": "https://github.com/roblox4gtet531kotnk-wq/kovideo-tv/releases/latest/download/KoVideo-orsay.zip",
+  "notes": "Публичный режим без входа, отдельный издатель, SVG-интерфейс и обновления через GitHub Pages."
+}

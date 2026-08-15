@@ -1,0 +1,65 @@
+{
+  "rules": {
+    ".read": true,
+    ".write": false,
+
+    "videos": {
+      "$videoId": {
+        ".write": true,
+        ".validate": "!newData.exists() || (newData.hasChildren(['id', 'title', 'authorId', 'category', 'videoUrl', 'thumbnailUrl']) && newData.child('id').val() === $videoId && newData.child('title').isString() && newData.child('title').val().length <= 160 && newData.child('videoUrl').isString() && newData.child('thumbnailUrl').isString())"
+      }
+    },
+    "authors": {
+      "$authorId": {
+        ".write": true,
+        ".validate": "!newData.exists() || (newData.hasChildren(['id', 'name']) && newData.child('id').val() === $authorId && newData.child('name').isString() && newData.child('name').val().length <= 80)"
+      }
+    },
+    "users": {
+      "$uid": {
+        ".write": true,
+        ".validate": "!newData.exists() || (newData.hasChildren(['uid', 'name']) && newData.child('uid').val() === $uid && newData.child('name').isString() && newData.child('name').val().length <= 50)"
+      }
+    },
+    "videoLikes": {
+      "$videoId": {
+        "$uid": {
+          ".write": true,
+          ".validate": "newData.val() === true || !newData.exists()"
+        }
+      }
+    },
+    "userLikes": {
+      "$uid": {
+        "$videoId": {
+          ".write": true,
+          ".validate": "newData.val() === true || !newData.exists()"
+        }
+      }
+    },
+    "subscriptions": {
+      "$uid": {
+        "$authorId": {
+          ".write": true,
+          ".validate": "newData.val() === true || !newData.exists()"
+        }
+      }
+    },
+    "watchHistory": {
+      "$uid": {
+        "$videoId": {
+          ".write": true,
+          ".validate": "!newData.exists() || (newData.hasChildren(['position', 'watchedAt']) && newData.child('position').isNumber() && newData.child('position').val() >= 0 && newData.child('watchedAt').isNumber())"
+        }
+      }
+    },
+    "comments": {
+      "$videoId": {
+        "$commentId": {
+          ".write": true,
+          ".validate": "!newData.exists() || (newData.hasChildren(['authorId', 'authorName', 'body', 'createdAt']) && newData.child('authorId').isString() && newData.child('authorName').isString() && newData.child('authorName').val().length <= 50 && newData.child('body').isString() && newData.child('body').val().length > 0 && newData.child('body').val().length <= 500 && newData.child('createdAt').isNumber())"
+        }
+      }
+    }
+  }
+}

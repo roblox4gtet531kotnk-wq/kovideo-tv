@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>KoVideo — видео для большого экрана</title>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/svg-overrides.css">
+</head>
+<body>
+  <div id="boot" class="boot-screen">
+    <div class="boot-logo"><span>KO</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></b><span>VIDEO</span></div>
+    <div class="boot-line"><i></i></div>
+    <p>Готовим видео для большого экрана</p>
+  </div>
+
+  <div id="app" class="app is-hidden">
+    <aside class="sidebar">
+      <div class="brand" aria-label="KoVideo">
+        <div class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 10h7v12l10-12h9L25 24l13 14h-9L18 26v12h-7z"/><path class="brand-play" d="M25 18l11 6-11 6z"/></svg></div>
+        <div class="brand-name">KoVideo<small>смотри своё</small></div>
+      </div>
+
+      <nav id="main-nav" class="main-nav">
+        <button class="nav-item focusable is-active" data-action="route" data-route="home">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg></span><span>Главная</span>
+        </button>
+        <button class="nav-item focusable" data-action="route" data-route="search">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span><span>Поиск</span>
+        </button>
+        <button class="nav-item focusable" data-action="route" data-route="subscriptions">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 21S3 16 3 9.5C3 6 7.4 4.2 12 8c4.6-3.8 9-2 9 1.5C21 16 12 21 12 21z"/></svg></span><span>Подписки</span>
+        </button>
+        <button class="nav-item focusable" data-action="route" data-route="history">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 9a9 9 0 1 1 1 8"/><path d="M4 4v5h5M12 7v6l4 2"/></svg></span><span>История</span>
+        </button>
+        <button class="nav-item focusable" data-action="route" data-route="profile">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3-8 8-8s8 3 8 8"/></svg></span><span>Мой профиль</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div id="connection-pill" class="connection-pill"><i></i><span>Демо-режим</span></div>
+        <p><b>Пульт:</b> стрелки · OK · Назад</p>
+      </div>
+    </aside>
+
+    <main class="content-shell">
+      <header class="topbar">
+        <div id="page-eyebrow" class="page-eyebrow">ДОБРЫЙ ВЕЧЕР</div>
+        <div class="topbar-actions">
+          <div id="clock" class="clock">--:--</div>
+          <button class="profile-chip focusable" data-action="route" data-route="profile">
+            <span id="profile-avatar" class="mini-avatar">К</span>
+            <span id="profile-name">Зритель</span>
+          </button>
+        </div>
+      </header>
+      <section id="page" class="page" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <div id="detail-overlay" class="overlay is-hidden" role="dialog" aria-modal="true"></div>
+  <div id="keyboard-overlay" class="overlay keyboard-overlay is-hidden" role="dialog" aria-modal="true"></div>
+
+  <div id="player" class="player-overlay is-hidden">
+    <video id="video" preload="metadata"></video>
+    <div class="player-shade"></div>
+    <div class="player-top">
+      <button class="circle-button focusable" data-action="close-player" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <div><div class="player-label">СЕЙЧАС ИГРАЕТ</div><h2 id="player-title">Видео</h2></div>
+    </div>
+    <div id="player-center-icon" class="player-center-icon"></div>
+    <div class="player-bottom">
+      <div class="progress-row"><span id="player-current">0:00</span><div class="progress-track"><i id="player-progress"></i></div><span id="player-duration">0:00</span></div>
+      <div class="player-help"><span>OK — пауза</span><span>Влево / вправо — перемотка 10 сек</span><span>Назад — закрыть</span></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/mock-data.js"></script>
+  <script src="js/firebase-rest.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
