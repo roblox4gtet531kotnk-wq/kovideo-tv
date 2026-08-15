@@ -30,10 +30,16 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Prepare Pages site
+        run: |
+          mkdir -p _site
+          cp -R app/. _site/
+          cp publisher.html _site/publisher.html
+          cp version.json _site/version.json
       - name: Upload TV web application
         uses: actions/upload-pages-artifact@v3
         with:
-          path: app
+          path: _site
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v4
